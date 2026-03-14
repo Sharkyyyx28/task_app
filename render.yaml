@@ -1,0 +1,35 @@
+services:
+- type: web
+  name: task-backend
+  env: docker
+  rootDir: backend
+  plan: free
+  dockerfilePath: Dockerfile
+  envVars:
+    - key: PORT
+      value: 5000
+    - key: MONGO_URI
+      sync: false
+    - key: JWT_SECRET
+      sync: false
+    - key: JWT_EXPIRES_IN
+      value: 1d
+    - key: COOKIE_DOMAIN
+      value: your-api-domain.com
+    - key: COOKIE_SECURE
+      value: true
+    - key: FRONTEND_URL
+      value: https://your-frontend-domain.com
+    - key: ENCRYPTION_KEY
+      sync: false
+- type: web
+  name: task-frontend
+  env: docker
+  rootDir: frontend
+  plan: free
+  dockerfilePath: Dockerfile
+  envVars:
+    - key: PORT
+      value: 3000
+    - key: NEXT_PUBLIC_API_BASE
+      value: https://your-api-domain.com/api
